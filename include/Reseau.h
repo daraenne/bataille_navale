@@ -2,13 +2,12 @@
 #define RESEAU_H
 
 //fichiers de base du c
-//#include <winsock2.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include <unistd.h> /* close */
-#include <netdb.h> /* gethostbyname */
+#include <unistd.h>
+#include <netdb.h>
 #define INVALID_SOCKET -1
 #define SOCKET_ERROR -1
 #define closesocket(s) close(s)
@@ -28,4 +27,4 @@ void erreur(const char* location);
 void ExitServeur(void);
 struct sockaddr_in addrServer, addrClient;
 
-#endif
+#endif //!RESEAU_H

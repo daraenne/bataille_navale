@@ -5,7 +5,6 @@ typedef enum {HAUT,BAS,GAUCHE,DROITE}orientation_t;
 typedef enum {VIDE=0,PLEINE=1,EXPLOSE=2}case_t;
 typedef enum {Init,Tour,Verif,FinTour,Fin}etat_t;
 
-
 typedef struct{
     unsigned char X;
     unsigned char Y;
@@ -28,4 +27,4 @@ typedef struct {
 #define NB_BATEAU   6
 
 
-#endif
+#endif //!DEFINE_H

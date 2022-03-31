@@ -1,9 +1,6 @@
-//192.168.89.204
 //fichiers de base du c
-//#include <winsock2.h>
 #include <string.h>
 #include <stdio.h>
-//#include <conio.h>
 //nos fichiers
 #include "Define.h"
 #include "Reseau.h"
@@ -11,16 +8,11 @@
 int socket_server,socket_client;
 unsigned char isServeur;
 
-void InitReseau(void)
-{
-    //WSADATA WSAData;
-    //int start_wsa;
+void InitReseau(void) {
     struct sockaddr_in addrServer, addrClient;
     int ip_serveur_size;
-    if(isServeur)
-    {
+    if(isServeur) {
         printf("Attente de connexion \n\n" );
-        //start_wsa = WSAStartup(MAKEWORD(2,0), &WSAData);
         memset(&addrServer, 0, sizeof(addrServer));
         addrServer.sin_addr.s_addr  = htonl(INADDR_ANY);
         addrServer.sin_family       = AF_INET;
@@ -34,9 +26,7 @@ void InitReseau(void)
         socket_client = accept(socket_server,(struct sockaddr *)&addrClient,&ip_serveur_size);
         printf("Connecte au serveur \n" );
     }
-    else
-    {
-        // start_wsa = WSAStartup(MAKEWORD(2,0), &WSAData);
+    else {
         socket_client = socket(AF_INET, SOCK_STREAM, 0);
         printf("Connexion local host" );
         addrClient.sin_addr.s_addr  = inet_addr("192.168.13.135");
@@ -47,37 +37,29 @@ void InitReseau(void)
     }
 }
 
-void envoieCoup(unsigned char X,unsigned char Y)
-{
+void envoieCoup(unsigned char X,unsigned char Y) {
     transmission_t coup;
     coup.X = X;
     coup.Y = Y;
     send(socket_client,&coup,sizeof(coup),0);
 }
-void envoieResultat(case_t resultat)
-{
+void envoieResultat(case_t resultat) {
     send(socket_client,&resultat,sizeof(resultat),0);
 }
 
-transmission_t receptionCoup(void)
-{
+transmission_t receptionCoup(void) {
     transmission_t coup;
     recv(socket_client,&coup,sizeof(coup),0);
     return coup;
 }
-case_t receptionResultat(void)
-{
+case_t receptionResultat(void) {
     case_t resultat;
     recv(socket_client,&resultat,sizeof(resultat),0);
     return resultat;
 }
 
-void ExitServeur(void)
-{
-
+void ExitServeur(void) {
     closesocket(socket_client);
     closesocket(socket_server);
     printf("close \n");
-    //WSACleanup();
-
 }

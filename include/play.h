@@ -13,5 +13,6 @@ void etatCourant(etat_t etat);
 void verifPresenceBateau(unsigned char X, unsigned char Y);
 void afficherPlateau(case_t tab[][8]);
 
-
-#endif
+char coupXc;
+char coupYc;
+#endif //!PLAY_H

@@ -7,25 +7,19 @@
 #include <SetUp.h>
 #include <gpio.h>
 
-extern bateau_t Bateaux[6];
+bateau_t Bateaux[6];
 
-extern case_t plateau[8][8];
-extern case_t plateau2[8][8];
+case_t plateau[8][8];
+case_t plateau2[8][8];
 case_t plateauCoup[8][8];
-
-extern case_t plateauEnnemi[8][8];
+case_t plateauEnnemi[8][8];
 
 unsigned char finDeJeux;
 unsigned char coupX[2];
 unsigned char coupY[2];
 
-char coupXc;
-char coupYc;
-
-void verifPresenceBateau(unsigned char X, unsigned char Y)
-{
-    switch(plateau[X][Y])
-    {
+void verifPresenceBateau(unsigned char X, unsigned char Y) {
+    switch(plateau[X][Y]) {
     case PLEINE:
         envoieResultat(PLEINE);
         printf("plein\n");
@@ -41,8 +35,7 @@ void verifPresenceBateau(unsigned char X, unsigned char Y)
     }
 }
 
-void etatCourant(etat_t etat)
-{
+void etatCourant(etat_t etat) {
     case_t Res;
     transmission_t recept;
     unsigned char while_bool = 1;
@@ -56,16 +49,12 @@ void etatCourant(etat_t etat)
     case Tour:
         //choix du X du coup
         printf("choix X:\n");
-        do
-        {
-
-            switch(GPIO_GetAppuie())
-            {
+        do {
+            switch(GPIO_GetAppuie()) {
             case Haut:
-                if(coupY[0]==0)
-                    coupY[0]=7;
-                else
-                    coupY[0]--;
+                if(coupY[0]==0) coupY[0]=7;
+                else coupY[0]--;
+
                 printf("UP\n position.x=%d, position.y=%d\n", coupX[0], coupY[0]);
                 i2c_lcd_clear(lcd);
                 coupXc = coupX[0]+'0';
@@ -81,10 +70,9 @@ void etatCourant(etat_t etat)
                 matrix_spi_show(matrice);
                 break;
             case Bas :
-                if(coupY[0]==7)
-                    coupY[0]=0;
-                else
-                    coupY[0]++;
+                if(coupY[0]==7) coupY[0]=0;
+                else coupY[0]++;
+
                 printf("DOWN\n position.x=%d, position.y=%d\n", coupX[0], coupY[0]);
                 i2c_lcd_clear(lcd);
                 coupXc = coupX[0]+'0';
@@ -100,10 +88,9 @@ void etatCourant(etat_t etat)
                 matrix_spi_show(matrice);
                 break;
             case Gauche :
-                if(coupX[0]==7)
-                    coupX[0]=0;
-                else
-                    coupX[0]++;
+                if(coupX[0]==7) coupX[0]=0;
+                else coupX[0]++;
+
                 printf("LEFT\n position.x=%d, position.y=%d\n", coupX[0], coupY[0]);
                 i2c_lcd_clear(lcd);
                 coupXc = coupX[0]+'0';
@@ -119,10 +106,9 @@ void etatCourant(etat_t etat)
                 matrix_spi_show(matrice);
                 break;
             case Droite :
-                if(coupX[0]==0)
-                    coupX[0]=7;
-                else
-                    coupX[0]--;
+                if(coupX[0]==0) coupX[0]=7;
+                else coupX[0]--;
+
                 printf("RIGHT\n position.x=%d, position.y=%d\n", coupX[0], coupY[0]);
                 i2c_lcd_clear(lcd);
                 coupXc = coupX[0]+'0';
@@ -142,12 +128,9 @@ void etatCourant(etat_t etat)
                 break;
             case afficheCoup:
                 printf("affichecoup\n");
-                for(char y=0; y<8; y++)
-                {
-                    for(char x=0; x<8; x++)
-                    {
-                        switch(plateauCoup[x][y])
-                        {
+                for(char y=0; y<8; y++) {
+                    for(char x=0; x<8; x++) {
+                        switch(plateauCoup[x][y]) {
                         case VIDE:
                             matrix_spi_led_off(matrice, x, y);
                             break;
@@ -164,12 +147,9 @@ void etatCourant(etat_t etat)
                 break;
             case afficheTouche:
                 printf("afficheTouche\n");
-                for(char y=0; y<8; y++)
-                {
-                    for(char x=0; x<8; x++)
-                    {
-                        switch(plateau2[x][y])
-                        {
+                for(char y=0; y<8; y++) {
+                    for(char x=0; x<8; x++) {
+                        switch(plateau2[x][y]) {
                         case VIDE:
                             matrix_spi_led_off(matrice, x, y);
                             break;
@@ -205,8 +185,7 @@ void etatCourant(etat_t etat)
         verifPresenceBateau(coupX[1],coupY[1]);
 
         Res = receptionResultat();
-        switch(Res)
-        {
+        switch(Res) {
         case PLEINE:
             plateau2[coupX[0]][coupY[0]] = PLEINE;
         case VIDE:
@@ -217,10 +196,8 @@ void etatCourant(etat_t etat)
         break;
     case  FinTour:
         finDeJeux = 1;
-        for(char i=0; i<8; i++)
-        {
-            for(char j=0; j<8; j++)
-            {
+        for(char i=0; i<8; i++) {
+            for(char j=0; j<8; j++) {
                 if ((plateauEnnemi[i][j] == VIDE) && (plateau[i][j] == PLEINE))
                     finDeJeux = 0;
             }
@@ -235,8 +212,7 @@ void etatCourant(etat_t etat)
 
 etat_t etatSuivant(etat_t etat)
 {
-    switch(etat)
-    {
+    switch(etat) {
     case Init:
         etat = Tour;
         break;

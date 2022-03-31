@@ -2,7 +2,6 @@
 #define SETUP_H
 
 //fichiers de base du c
-//#include <conio.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -15,8 +14,6 @@
 #include "HW/i2c_lcd.h"
 #include "com/i2c.h"
 #include "HW/mcp23008.h"
-
-//bateaux
 
 void setUp_init_bateau(bateau_t bateaux[]);
 void setUp_position (bateau_t *bateau);
@@ -33,5 +30,7 @@ void matrix_eteindre(Matrix_Spi *matrice);
 void set_up_matrix(void);
 
 I2c_Lcd * lcd;
+Matrix_Spi *matrice = NULL;
 GPIO_t get_menu;
-#endif
+
+#endif //!SETUP_H

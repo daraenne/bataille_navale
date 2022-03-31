@@ -12,8 +12,7 @@ void GPIO_AfficherMatrice(case_t tab[][8]);
 unsigned char ultrason(void);
 void matrix_keyboard_init(void);
 
-typedef struct
-{
+typedef struct {
     Gpio * UP;
     Gpio * DOWN;
     Gpio * RIGHT;
@@ -25,4 +24,4 @@ Matrix_Spi *matrice;
 Matrix_Spi *matricecoup;
 Gpio * touch;
 
-#endif
+#endif //!GPIO_H

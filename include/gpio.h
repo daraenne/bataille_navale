@@ -1,10 +1,3 @@
-/*
- * gpio.h
- *
- *  Created on: 9 juin 2019
- *      Author: florian
- */
-
 #ifndef INC_GPIO_H_
 #define INC_GPIO_H_
 

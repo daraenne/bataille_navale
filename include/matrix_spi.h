@@ -1,10 +1,3 @@
-/*
- * MatrixLed_spi.h
- *
- *  Created on: 2 juin 2019
- *      Author: florian
- */
-
 #ifndef INC_MATRIX_SPI_H_
 #define INC_MATRIX_SPI_H_
 
