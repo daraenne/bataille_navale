@@ -1,9 +1,10 @@
 //fichiers de base du c
-#include <string.h>
-#include <stdio.h>
+    #include <string.h>
+    #include <stdio.h>
 //nos fichiers
-#include "Define.h"
-#include "Reseau.h"
+    #include <Define.h>
+    #include <Reseau.h>
+//
 
 int socket_server,socket_client;
 unsigned char isServeur;
@@ -29,7 +30,7 @@ void InitReseau(void) {
     else {
         socket_client = socket(AF_INET, SOCK_STREAM, 0);
         printf("Connexion local host" );
-        addrClient.sin_addr.s_addr  = inet_addr("192.168.13.135");
+        addrClient.sin_addr.s_addr  = inet_addr("192.168.13.243");
         addrClient.sin_family       = AF_INET;
         addrClient.sin_port         = htons(PORT);
         while(connect(socket_client,(const struct sockaddr *)&addrClient, sizeof(addrClient))!=0){};

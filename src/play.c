@@ -1,11 +1,12 @@
-//fichiers de base du C
-#include <stdio.h>
+//natif au C
+    #include <stdio.h>
 //nos fichiers
-#include <Define.h>
-#include <Reseau.h>
-#include <play.h>
-#include <SetUp.h>
-#include <gpio.h>
+    #include <Define.h>
+    #include <Reseau.h>
+    #include <play.h>
+    #include <SetUp.h>
+    #include <gpio.h>
+//
 
 bateau_t Bateaux[6];
 
@@ -38,9 +39,8 @@ void verifPresenceBateau(unsigned char X, unsigned char Y) {
 void etatCourant(etat_t etat) {
     case_t Res;
     transmission_t recept;
-    unsigned char while_bool = 1;
-    switch(etat)
-    {
+    unsigned char while_bool = 1, defaite = 1;
+    switch(etat) {
     case Init:
         printf("Joueur 1 \n");
         setUp(Bateaux);
@@ -188,22 +188,37 @@ void etatCourant(etat_t etat) {
         switch(Res) {
         case PLEINE:
             plateau2[coupX[0]][coupY[0]] = PLEINE;
+            break;
         case VIDE:
             plateau2[coupX[0]][coupY[0]] = VIDE;
+            break;
         case EXPLOSE:
             plateau2[coupX[0]][coupY[0]] = EXPLOSE;
+            break;
         }
         break;
     case  FinTour:
         finDeJeux = 1;
+        defaite = 1;
         for(char i=0; i<8; i++) {
             for(char j=0; j<8; j++) {
-                if ((plateauEnnemi[i][j] == VIDE) && (plateau[i][j] == PLEINE))
+                if ((plateauEnnemi[i][j] == VIDE) && (plateau[i][j] == PLEINE)){
                     finDeJeux = 0;
+                    defaite = 0;
+                }
             }
         }
         break;
     case Fin:
+        if(defaite){
+            i2c_lcd_clear(lcd);
+            i2c_lcd_set_cursor(lcd,0, 0);
+            i2c_lcd_printf(lcd, "vous avez perdu");
+        }else{
+            i2c_lcd_clear(lcd);
+            i2c_lcd_set_cursor(lcd,0, 0);
+            i2c_lcd_printf(lcd, "vous avez gagné");
+        }
         ExitServeur();
         exit(0);
         break;
@@ -223,7 +238,6 @@ etat_t etatSuivant(etat_t etat)
         etat = FinTour;
         break;
     case  FinTour:
-        // finDeJeux = 1;
         if(finDeJeux)
             etat = Fin;
         else

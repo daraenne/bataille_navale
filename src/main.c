@@ -1,19 +1,17 @@
-//compilation:
-//gcc src/*.c -o bin/Prog -I include -L lib -lCodes
-//fichiers de base du c
-#include <stdlib.h>
-#include <stdio.h>
-#include <math.h>
-
+//natif au c
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <math.h>
 //nos fichiers
-#include <SetUp.h>
-#include <play.h>
-#include <Define.h>
-#include <Reseau.h>
+    #include <SetUp.h>
+    #include <play.h>
+    #include <Define.h>
+    #include <Reseau.h>
 //sur la raspberypi
-#include "HW/i2c_lcd.h"
-#include "com/i2c.h"
-#include "HW/mcp23008.h"
+    #include "HW/i2c_lcd.h"
+    #include "com/i2c.h"
+    #include "HW/mcp23008.h"
+//
 
 etat_t etat;
 extern unsigned char isServeur;

@@ -9,6 +9,7 @@ typedef struct{
     unsigned char X;
     unsigned char Y;
 }transmission_t;
+
 typedef struct {
 	char* nom;
     unsigned char lenght;

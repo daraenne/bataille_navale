@@ -1,21 +1,22 @@
 #ifndef RESEAU_H
 #define RESEAU_H
 
-//fichiers de base du c
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <unistd.h>
-#include <netdb.h>
+//natif au c
+    #include <string.h>
+    #include <sys/types.h>
+    #include <sys/socket.h>
+    #include <netinet/in.h>
+    #include <arpa/inet.h>
+    #include <unistd.h>
+    #include <netdb.h>
+//nos fichiers
+    #include <Define.h>
+//
+
+#define PORT 5000
 #define INVALID_SOCKET -1
 #define SOCKET_ERROR -1
 #define closesocket(s) close(s)
-#include <string.h>
-//nos fichiers
-#include <Define.h>
-
-#define PORT 5000
 
 void envoieCoup(unsigned char X, unsigned char Y);
 void envoieResultat(case_t resultat);

@@ -1,8 +1,11 @@
-#include <FonctionsGPIO.h>
-#include <gpio.h>
-#include <matrix_spi.h>
-#include <sys/time.h>
-#include <math.h>
+//nos fichiers
+    #include <FonctionsGPIO.h>
+    #include <gpio.h>
+    #include <matrix_spi.h>
+//natif au c
+    #include <sys/time.h>
+    #include <math.h>
+//
 
 GPIO_t GPIO_GetAppuie(void) {
     if(gpio_get_val(matrice_keyboard.UP) == 0) return Haut;
@@ -13,12 +16,11 @@ GPIO_t GPIO_GetAppuie(void) {
         while(gpio_get_val(touch) != 0){}
         return Valide;
     }else if(ultrason() == 0) return afficheCoup;
-    else if(ultrason()) return afficheTouche;
+    else if(ultrason() == 1) return afficheTouche;
     else return Rien;
 }
 
-void GPIO_AfficherMatrice(case_t tab[][8])
-{
+void GPIO_AfficherMatrice(case_t tab[][8]) {
     for(char y=0; y<8; y++) {
         for(char x=0; x<8; x++) {
             switch(tab[x][y]) {

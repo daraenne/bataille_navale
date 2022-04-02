@@ -1,9 +1,11 @@
 #ifndef GPIO_H
 #define GPIO_H
-
-#include <Define.h>
-#include <gpio.h>
-#include <matrix_spi.h>
+//nos fichiers
+    #include <Define.h>
+    #include <gpio.h>
+//natif au c
+    #include <matrix_spi.h>
+//
 
 typedef enum {Haut,Bas,Gauche,Droite,Valide,Rien, afficheCoup, afficheTouche} GPIO_t;
 
