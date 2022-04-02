@@ -47,6 +47,9 @@ void envoieCoup(unsigned char X,unsigned char Y) {
 void envoieResultat(case_t resultat) {
     send(socket_client,&resultat,sizeof(resultat),0);
 }
+void envoieFinDePartie(unsigned char resultat) {
+    send(socket_client,&resultat,sizeof(resultat),0);
+}
 
 transmission_t receptionCoup(void) {
     transmission_t coup;
@@ -55,6 +58,11 @@ transmission_t receptionCoup(void) {
 }
 case_t receptionResultat(void) {
     case_t resultat;
+    recv(socket_client,&resultat,sizeof(resultat),0);
+    return resultat;
+}
+unsigned char receptionFinDePartie(void) {
+    unsigned char resultat;
     recv(socket_client,&resultat,sizeof(resultat),0);
     return resultat;
 }

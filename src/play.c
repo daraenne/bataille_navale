@@ -208,6 +208,12 @@ void etatCourant(etat_t etat) {
                 }
             }
         }
+        if (finDeJeux) envoieFinDePartie(1);
+        else envoieFinDePartie(0)
+        if(receptionFinDePartie()){
+            finDeJeux = 1;
+            defaite = 0;
+        }
         break;
     case Fin:
         if(defaite){

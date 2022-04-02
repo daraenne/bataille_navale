@@ -20,8 +20,10 @@
 
 void envoieCoup(unsigned char X, unsigned char Y);
 void envoieResultat(case_t resultat);
+void envoieFinDePartie(unsigned char resultat);
 transmission_t receptionCoup(void);
 case_t receptionResultat(void);
+unsigned char receptionFinDePartie(void);
 
 void InitReseau(void);
 void erreur(const char* location);
