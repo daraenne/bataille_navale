@@ -244,10 +244,8 @@ etat_t etatSuivant(etat_t etat)
         etat = FinTour;
         break;
     case  FinTour:
-        if(finDeJeux)
-            etat = Fin;
-        else
-            etat = Tour;
+        if(finDeJeux) etat = Fin;
+        else etat = Tour;
         break;
     }
     return etat;
