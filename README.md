@@ -1,6 +1,5 @@
 # Gr404_2020_G10
 ## Compilation et exécution
-***
 Pour l'installation :
 ```
 $ cd ../chemin/
