@@ -47,7 +47,6 @@ void etatCourant(etat_t etat) {
         setUp_affiche(Bateaux);
         break;
     case Tour:
-        //choix du X du coup
         printf("choix X:\n");
         do {
             switch(GPIO_GetAppuie()) {
