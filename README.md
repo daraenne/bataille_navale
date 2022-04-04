@@ -22,7 +22,7 @@ décompressez MINGW puis mettez le la ou vous voulez. <br>
 
 Pour compiler il suffira enfin de faire :
 ```
-$ cd ../path/to/the/file
+$ cd ../chemin/nom_du_dossier
 $ gcc src/*.c -o bin/Prog -I include -L lib -lCodes
 ```
 > ou si vous ne voulez pas garder le terminal occupé durant l'exécution du programme
